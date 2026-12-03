@@ -44,11 +44,11 @@
     padding: 52px 70px 0;
   }
   .card {
-    background: #fff; border-radius: 30px; padding: 22px 16px 26px; text-align: center;
+    background: #fff; border-radius: 30px; padding: 12px 12px 24px; text-align: center;
     box-shadow: 0 14px 30px rgba(60, 40, 0, .10);
   }
-  .card svg { width: 100%; height: 245px; display: block; }
-  .card h3 { margin-top: 10px; font-size: 27px; font-weight: 700; line-height: 1.15; color: var(--green); }
+  .card img { width: 100%; height: 250px; display: block; object-fit: cover; border-radius: 20px; }
+  .card h3 { margin-top: 16px; font-size: 27px; font-weight: 700; line-height: 1.15; color: var(--green); }
   .card p { margin-top: 4px; font-size: 19px; color: #6b746d; font-weight: 500; }
 
   footer {
@@ -60,12 +60,26 @@
   .where { text-align: right; }
   .where small { display: block; font-size: 22px; font-weight: 500; color: #cfe3d3; }
   .where strong { display: inline-flex; align-items: center; gap: 10px; font-size: 32px; font-weight: 700; }
+  .delivery {
+    position: absolute; right: 64px; top: 86px; width: 210px; height: 210px; border-radius: 50%;
+    background: var(--red); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; transform: rotate(8deg); box-shadow: 0 14px 30px rgba(150, 40, 20, .3); border: 6px solid #fff;
+  }
+  .delivery svg { width: 70px; height: 70px; }
+  .delivery b { font-size: 30px; font-weight: 800; line-height: 1; letter-spacing: .5px; margin-top: 4px; }
+  .delivery span { font-size: 20px; font-weight: 600; color: #ffe19a; }
 </style>
 </head>
 <body>
 <div class="post">
   <div class="blob b1"></div>
   <div class="blob b2"></div>
+
+  <div class="delivery">
+    <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M4 18h34v26H4zM38 28h12l8 9v7H38z" fill="#fff"/><circle cx="16" cy="46" r="6" fill="#f6b928" stroke="#fff" stroke-width="3"/><circle cx="48" cy="46" r="6" fill="#f6b928" stroke="#fff" stroke-width="3"/><path d="M42 31h7l5 6H42z" fill="#d8452b"/></svg>
+    <b>DELIVERY</b>
+    <span>available</span>
+  </div>
 
   <header>
     <div class="brand">
@@ -82,69 +96,21 @@
   <section class="products">
     <!-- Live broiler -->
     <div class="card">
-      <svg viewBox="0 0 220 200" aria-hidden="true">
-        <circle cx="110" cy="104" r="92" fill="#eaf3ec"/>
-        <!-- legs -->
-        <path d="M96 150v28m0 0-10 6m10-6 9 6M122 150v28m0 0-10 6m10-6 9 6" stroke="#e8962a" stroke-width="6" stroke-linecap="round" fill="none"/>
-        <!-- tail -->
-        <path d="M52 108c-14-10-16-34-4-46 6 14 16 20 26 22-12-12-10-30 2-38 2 16 10 28 22 34Z" fill="#f4f1ea" stroke="#d9d3c4" stroke-width="3" stroke-linejoin="round"/>
-        <!-- body -->
-        <ellipse cx="108" cy="118" rx="56" ry="40" fill="#fff" stroke="#d9d3c4" stroke-width="3"/>
-        <!-- wing -->
-        <path d="M86 112c10-10 34-10 44 4-6 14-30 18-44-4Z" fill="#f4f1ea" stroke="#d9d3c4" stroke-width="3"/>
-        <!-- neck + head -->
-        <path d="M140 108c4-20 2-40 10-52 10-14 34-10 36 8 2 14-6 22-12 32-6 10-8 18-12 24Z" fill="#fff" stroke="#d9d3c4" stroke-width="3" stroke-linejoin="round"/>
-        <!-- comb -->
-        <path d="M150 52c-2-10 6-14 10-8 2-10 12-10 12-1 6-6 14 0 8 8Z" fill="#d8452b"/>
-        <!-- beak -->
-        <path d="M185 64l14 6-14 5Z" fill="#f6b928"/>
-        <!-- wattle -->
-        <path d="M181 76c2 10-8 14-10 4Z" fill="#d8452b"/>
-        <circle cx="172" cy="64" r="3.6" fill="#1c2a20"/>
-      </svg>
+      <img src="images/broilers.jpg" alt="White broiler chickens" style="object-position:center 35%">
       <h3>Broiler<br>chickens</h3>
       <p>Live birds</p>
     </div>
 
     <!-- Dressed chicken -->
     <div class="card">
-      <svg viewBox="0 0 220 200" aria-hidden="true">
-        <circle cx="110" cy="104" r="92" fill="#fdeee6"/>
-        <!-- plate -->
-        <ellipse cx="110" cy="166" rx="84" ry="15" fill="#e6ddd0"/>
-        <!-- body -->
-        <path d="M38 132c0-30 30-50 72-50 40 0 72 18 72 48 0 24-30 36-72 36s-72-10-72-34Z" fill="#f7c9a8" stroke="#d99a74" stroke-width="3"/>
-        <!-- wings tucked at sides -->
-        <path d="M44 128c8 12 22 18 34 16" stroke="#d99a74" stroke-width="3" fill="none" stroke-linecap="round"/>
-        <path d="M176 128c-8 12-22 18-34 16" stroke="#d99a74" stroke-width="3" fill="none" stroke-linecap="round"/>
-        <ellipse cx="110" cy="106" rx="34" ry="12" fill="#fde2cf"/>
-        <!-- drumsticks, in front -->
-        <path d="M96 128c-20-2-40-20-42-46-1-10 10-14 16-8 12 12 24 30 34 46 3 6-2 9-8 8Z" fill="#f2b896" stroke="#d99a74" stroke-width="3" stroke-linejoin="round"/>
-        <path d="M124 128c20-2 40-20 42-46 1-10-10-14-16-8-12 12-24 30-34 46-3 6 2 9 8 8Z" fill="#f2b896" stroke="#d99a74" stroke-width="3" stroke-linejoin="round"/>
-        <!-- bone tips -->
-        <circle cx="58" cy="70" r="8" fill="#fff" stroke="#d9d3c4" stroke-width="3"/>
-        <circle cx="162" cy="70" r="8" fill="#fff" stroke="#d9d3c4" stroke-width="3"/>
-      </svg>
+      <img src="images/dressed-chicken.jpg" alt="Whole dressed chicken on a board" style="object-position:center 45%">
       <h3>Skinned &amp;<br>dressed</h3>
       <p>Cleaned, ready to cook</p>
     </div>
 
     <!-- Eggs -->
     <div class="card">
-      <svg viewBox="0 0 220 200" aria-hidden="true">
-        <circle cx="110" cy="104" r="92" fill="#fff3d6"/>
-        <!-- nest/bowl -->
-        <path d="M30 128h160c-4 34-36 50-80 50s-76-16-80-50Z" fill="#c98d4a"/>
-        <path d="M38 140c40 8 104 8 144 0M44 154c36 8 96 8 132 0" stroke="#a8702f" stroke-width="3" fill="none" stroke-linecap="round"/>
-        <!-- eggs -->
-        <path d="M70 50c-18 0-30 30-30 50 0 18 13 30 30 30s30-12 30-30c0-20-12-50-30-50Z" fill="#f3d9b5" stroke="#d8b78a" stroke-width="3"/>
-        <path d="M150 50c-18 0-30 30-30 50 0 18 13 30 30 30s30-12 30-30c0-20-12-50-30-50Z" fill="#f3d9b5" stroke="#d8b78a" stroke-width="3"/>
-        <path d="M110 34c-20 0-34 34-34 56 0 22 15 38 34 38s34-16 34-38c0-22-14-56-34-56Z" fill="#fbe9cf" stroke="#d8b78a" stroke-width="3"/>
-        <ellipse cx="98" cy="66" rx="7" ry="13" fill="#fff" opacity=".8" transform="rotate(20 98 66)"/>
-        <ellipse cx="60" cy="80" rx="5" ry="10" fill="#fff" opacity=".7" transform="rotate(20 60 80)"/>
-        <ellipse cx="140" cy="80" rx="5" ry="10" fill="#fff" opacity=".7" transform="rotate(20 140 80)"/>
-        <path d="M30 128h160" stroke="#a8702f" stroke-width="4" stroke-linecap="round"/>
-      </svg>
+      <img src="images/eggs.jpg" alt="Basket of fresh eggs" style="object-position:center 60%">
       <h3>Fresh<br>eggs</h3>
       <p>Farm fresh</p>
     </div>
