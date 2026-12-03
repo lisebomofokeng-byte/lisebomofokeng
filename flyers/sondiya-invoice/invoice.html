@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sondiya Invoice</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --charcoal: #2f2b28;
+    --taupe: #a8988a;
+    --taupe-dark: #8c7a6b;
+    --sand: #e9e1d6;
+    --cream: #f7f3ee;
+    --line: #e6dfd5;
+    --muted: #7a716a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #dcd6ce; }
+  body { font-family: Outfit, "Helvetica Neue", Arial, sans-serif; color: var(--charcoal); font-size: 3.6mm; }
+  @page { size: A4 portrait; margin: 0; }
+
+  /* Toolbar (screen only) */
+  .toolbar {
+    position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; gap: 10px;
+    align-items: center; justify-content: center; padding: 10px 16px; background: #fff;
+    border-bottom: 1px solid #ddd; font-size: 14px;
+  }
+  .toolbar p { color: var(--muted); }
+  .toolbar label { display: inline-flex; gap: 6px; align-items: center; color: var(--charcoal); }
+  .btn {
+    font: 500 14px Outfit, sans-serif; padding: 8px 16px; border-radius: 999px; cursor: pointer;
+    border: 1px solid var(--charcoal); background: var(--charcoal); color: #fff;
+  }
+  .btn.ghost { background: #fff; color: var(--charcoal); }
+
+  /* A4 page */
+  .page {
+    width: 210mm; min-height: 297mm; margin: 24px auto; background: #fff; position: relative;
+    box-shadow: 0 10px 40px rgba(0,0,0,.15); padding: 16mm 16mm 14mm; display: flex; flex-direction: column;
+  }
+
+  header { display: flex; justify-content: space-between; align-items: flex-start; }
+  .brand { display: flex; align-items: center; gap: 4mm; }
+  .brand svg { width: 14mm; height: 16.3mm; }
+  .brand .name { display: block; font-weight: 500; font-size: 8mm; letter-spacing: .28em; line-height: 1; }
+  .brand .tag { display: block; font-size: 2.6mm; letter-spacing: .32em; color: var(--taupe); margin-top: 2mm; }
+  .title { text-align: right; }
+  .title h1 { font-weight: 300; font-size: 11mm; letter-spacing: .18em; line-height: 1; margin-right: -.18em; }
+  .meta { margin-top: 4mm; display: grid; grid-template-columns: auto auto; gap: 1.2mm 5mm; justify-content: end; font-size: 3.4mm; }
+  .meta dt { color: var(--muted); text-align: right; }
+  .meta dd { font-weight: 500; min-width: 28mm; text-align: right; }
+
+  .parties { display: grid; grid-template-columns: 1fr 1fr; gap: 10mm; margin-top: 11mm; padding: 6mm 0; border-top: .3mm solid var(--line); border-bottom: .3mm solid var(--line); }
+  .label { font-size: 2.8mm; letter-spacing: .25em; text-transform: uppercase; color: var(--taupe-dark); font-weight: 500; margin-bottom: 2mm; }
+  .party b { display: block; font-weight: 600; font-size: 4mm; margin-bottom: 1mm; }
+  .party div { line-height: 1.5; }
+
+  table { width: 100%; border-collapse: collapse; margin-top: 9mm; }
+  thead th {
+    font-size: 2.8mm; letter-spacing: .2em; text-transform: uppercase; font-weight: 500; color: var(--cream);
+    background: var(--charcoal); padding: 3mm 3mm; text-align: left;
+  }
+  thead th:first-child { border-radius: 2mm 0 0 2mm; }
+  thead th:last-child { border-radius: 0 2mm 2mm 0; }
+  th.num, td.num { text-align: right; }
+  tbody td { padding: 2.2mm 3mm; border-bottom: .3mm solid var(--line); vertical-align: middle; }
+  tbody tr:nth-child(even) td { background: #fbf9f6; }
+  td input {
+    width: 100%; border: 0; background: transparent; font: inherit; color: inherit; padding: .8mm 0; outline: none;
+  }
+  td.num input { text-align: right; }
+  td input:focus { box-shadow: 0 .4mm 0 var(--taupe); }
+  .col-qty { width: 18mm; } .col-price { width: 32mm; } .col-amt { width: 32mm; } .col-x { width: 7mm; }
+  .remove { border: 0; background: none; color: #b9aea4; cursor: pointer; font-size: 4.5mm; line-height: 1; }
+  .remove:hover { color: #c0392b; }
+  .add { margin-top: 3mm; align-self: flex-start; font: 500 3.4mm Outfit, sans-serif; color: var(--taupe-dark); background: none; border: .3mm dashed var(--taupe); border-radius: 99px; padding: 1.6mm 4mm; cursor: pointer; }
+
+  .bottom { display: grid; grid-template-columns: 1fr 72mm; gap: 10mm; margin-top: 8mm; align-items: start; }
+  .totals { display: grid; grid-template-columns: 1fr auto; gap: 2.4mm 4mm; }
+  .totals dt { color: var(--muted); }
+  .totals dd { text-align: right; font-weight: 500; }
+  .totals .grand { margin-top: 1.5mm; padding: 3.5mm 4mm; background: var(--sand); border-radius: 2mm; display: flex; justify-content: space-between; align-items: baseline; grid-column: 1 / -1; }
+  .totals .grand span { font-size: 3mm; letter-spacing: .22em; text-transform: uppercase; font-weight: 500; }
+  .totals .grand strong { font-size: 7mm; font-weight: 600; }
+  .vat-row[hidden] { display: none; }
+
+  .pay { background: var(--cream); border-radius: 3mm; padding: 5mm; }
+  .pay dl { display: grid; grid-template-columns: 30mm 1fr; gap: 1.6mm 3mm; }
+  .pay dt { color: var(--muted); }
+  .pay dd { font-weight: 500; }
+
+  .notes { margin-top: 8mm; }
+  .notes div { color: var(--muted); line-height: 1.5; }
+
+  footer {
+    margin-top: auto; padding-top: 6mm; border-top: .3mm solid var(--line);
+    display: flex; justify-content: space-between; font-size: 3.1mm; color: var(--muted);
+  }
+  footer b { color: var(--charcoal); font-weight: 500; }
+
+  /* Editable text */
+  [contenteditable] { outline: none; border-radius: 1mm; }
+  @media screen {
+    [contenteditable]:hover, td input:hover { background: #fbf6ee; }
+    [contenteditable]:focus { box-shadow: 0 0 0 .5mm var(--sand); background: #fffdf9; }
+    [contenteditable]:empty::before { content: attr(data-placeholder); color: #c4b9ae; }
+  }
+
+  @media print {
+    html, body { background: #fff; }
+    .toolbar, .no-print, .remove, .add, .col-x { display: none !important; }
+    .page { margin: 0; box-shadow: none; min-height: 297mm; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    td input::placeholder { color: transparent; }
+  }
+  @media screen and (max-width: 840px) { .page { zoom: calc(100vw / 840px); } }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <p>Click any text to edit. Totals update automatically.</p>
+  <label><input type="checkbox" id="vatToggle"> Add VAT (15%)</label>
+  <button class="btn" onclick="window.print()">Print / Save as PDF</button>
+  <button class="btn ghost" onclick="newInvoice()">New invoice</button>
+</div>
+
+<main class="page">
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 120 140" aria-hidden="true"><path d="M60 4C30 4 6 52 6 86c0 30 24 50 54 50s54-20 54-50C114 52 90 4 60 4Z" fill="#2f2b28"/><path d="M82 63c-6-10-17-13-28-10-13 4-15 20-2 26l18 8c13 6 10 24-4 28-11 3-23-1-29-11" fill="none" stroke="#e9e1d6" stroke-width="11" stroke-linecap="round"/></svg>
+      <div><span class="name">SONDIYA</span><span class="tag">MULTI PURPOSE ENTERPRISE</span></div>
+    </div>
+    <div class="title">
+      <h1>INVOICE</h1>
+      <dl class="meta">
+        <dt>Invoice no.</dt><dd data-key="number" contenteditable>INV-0001</dd>
+        <dt>Date</dt><dd data-key="date" contenteditable></dd>
+        <dt>Due date</dt><dd data-key="due" contenteditable></dd>
+      </dl>
+    </div>
+  </header>
+
+  <section class="parties">
+    <div class="party">
+      <div class="label">From</div>
+      <b>Sondiya Multi Purpose Enterprise</b>
+      <div data-key="from" contenteditable>Gunjaneni Paradise<br>065 950 9121</div>
+    </div>
+    <div class="party">
+      <div class="label">Bill to</div>
+      <b data-key="client" contenteditable data-placeholder="Customer name"></b>
+      <div data-key="clientDetails" contenteditable data-placeholder="Address · Phone number"></div>
+    </div>
+  </section>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Description</th>
+        <th class="num col-qty">Qty</th>
+        <th class="num col-price">Unit price</th>
+        <th class="num col-amt">Amount</th>
+        <th class="col-x no-print"></th>
+      </tr>
+    </thead>
+    <tbody id="items"></tbody>
+  </table>
+  <button class="add" onclick="addRow()">+ Add item</button>
+
+  <section class="bottom">
+    <div>
+      <div class="pay">
+        <div class="label">Payment details</div>
+        <dl>
+          <dt>Bank</dt><dd data-key="bank" contenteditable data-placeholder="Bank name"></dd>
+          <dt>Account name</dt><dd data-key="accName" contenteditable>Sondiya Multi Purpose Enterprise</dd>
+          <dt>Account no.</dt><dd data-key="accNo" contenteditable data-placeholder="Account number"></dd>
+          <dt>Branch code</dt><dd data-key="branch" contenteditable data-placeholder="Branch code"></dd>
+          <dt>Reference</dt><dd id="ref"></dd>
+        </dl>
+      </div>
+      <div class="notes">
+        <div class="label">Notes</div>
+        <div data-key="notes" contenteditable>Thank you for your support. Delivery available on request.</div>
+      </div>
+    </div>
+    <dl class="totals">
+      <dt>Subtotal</dt><dd id="subtotal">R 0.00</dd>
+      <dt class="vat-row" hidden>VAT (15%)</dt><dd class="vat-row" id="vat" hidden>R 0.00</dd>
+      <div class="grand"><span>Total due</span><strong id="total">R 0.00</strong></div>
+    </dl>
+  </section>
+
+  <footer>
+    <span><b>Sondiya Multi Purpose Enterprise</b> · Gunjaneni Paradise</span>
+    <span>065 950 9121</span>
+  </footer>
+</main>
+
+<script>
+  const KEY = "sondiya-invoice-v1";
+  const VAT_RATE = 0.15;
+  const defaultItems = [
+    { d: "Broiler chicken (live)", q: "", p: "" },
+    { d: "Skinned & dressed chicken", q: "", p: "" },
+    { d: "Eggs (tray of 30)", q: "", p: "" },
+    { d: "Delivery", q: "", p: "" },
+  ];
+
+  const tbody = document.getElementById("items");
+  const fields = document.querySelectorAll("[data-key]");
+  const defaults = {};
+  fields.forEach((el) => (defaults[el.dataset.key] = el.innerHTML));
+
+  const money = (n) =>
+    "R " + n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+  const num = (v) => {
+    const n = parseFloat(String(v).replace(/[^\d.,-]/g, "").replace(",", "."));
+    return isNaN(n) ? 0 : n;
+  };
+  const isoDate = (d) => d.toLocaleDateString("en-ZA", { day: "2-digit", month: "short", year: "numeric" });
+
+  function addRow(item = { d: "", q: "1", p: "" }, skipSave) {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td><input class="d" placeholder="Item description"></td>
+      <td class="num"><input class="q" inputmode="decimal" placeholder="0"></td>
+      <td class="num"><input class="p" inputmode="decimal" placeholder="0.00"></td>
+      <td class="num amt">R 0.00</td>
+      <td class="col-x no-print"><button class="remove" title="Remove item" aria-label="Remove item">×</button></td>`;
+    tr.querySelector(".d").value = item.d;
+    tr.querySelector(".q").value = item.q;
+    tr.querySelector(".p").value = item.p;
+    tr.querySelectorAll("input").forEach((i) => i.addEventListener("input", update));
+    const price = tr.querySelector(".p");
+    price.addEventListener("blur", () => { if (price.value.trim()) { price.value = num(price.value).toFixed(2); update(); } });
+    tr.querySelector(".remove").onclick = () => { tr.remove(); update(); };
+    tbody.appendChild(tr);
+    if (!skipSave) update();
+  }
+
+  function update() {
+    let sub = 0;
+    tbody.querySelectorAll("tr").forEach((tr) => {
+      const amt = num(tr.querySelector(".q").value) * num(tr.querySelector(".p").value);
+      tr.querySelector(".amt").textContent = amt ? money(amt) : "";
+      sub += amt;
+    });
+    const vatOn = document.getElementById("vatToggle").checked;
+    const vat = vatOn ? sub * VAT_RATE : 0;
+    document.querySelectorAll(".vat-row").forEach((e) => (e.hidden = !vatOn));
+    document.getElementById("subtotal").textContent = money(sub);
+    document.getElementById("vat").textContent = money(vat);
+    document.getElementById("total").textContent = money(sub + vat);
+    document.getElementById("ref").textContent = document.querySelector('[data-key="number"]').textContent.trim();
+    save();
+  }
+
+  function save() {
+    try {
+      const data = { fields: {}, items: [], vat: document.getElementById("vatToggle").checked };
+      fields.forEach((el) => (data.fields[el.dataset.key] = el.innerHTML));
+      tbody.querySelectorAll("tr").forEach((tr) =>
+        data.items.push({ d: tr.querySelector(".d").value, q: tr.querySelector(".q").value, p: tr.querySelector(".p").value }));
+      localStorage.setItem(KEY, JSON.stringify(data));
+    } catch (e) {}
+  }
+
+  function setDates() {
+    const today = new Date();
+    const due = new Date(today); due.setDate(due.getDate() + 7);
+    document.querySelector('[data-key="date"]').textContent = isoDate(today);
+    document.querySelector('[data-key="due"]').textContent = isoDate(due);
+  }
+
+  function load() {
+    let data = null;
+    try { data = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) {}
+    if (data) {
+      fields.forEach((el) => { if (data.fields[el.dataset.key] != null) el.innerHTML = data.fields[el.dataset.key]; });
+      document.getElementById("vatToggle").checked = !!data.vat;
+      (data.items.length ? data.items : defaultItems).forEach((i) => addRow(i, true));
+    } else {
+      setDates();
+      defaultItems.forEach((i) => addRow(i, true));
+    }
+    update();
+  }
+
+  // Starts the next invoice: bumps the number, keeps your bank details, clears the customer and items.
+  function newInvoice() {
+    if (!confirm("Start a new invoice? The customer and items will be cleared.")) return;
+    const numEl = document.querySelector('[data-key="number"]');
+    const m = numEl.textContent.match(/^(.*?)(\d+)\s*$/);
+    if (m) numEl.textContent = m[1] + String(+m[2] + 1).padStart(m[2].length, "0");
+    ["client", "clientDetails"].forEach((k) => (document.querySelector(`[data-key="${k}"]`).innerHTML = ""));
+    setDates();
+    tbody.innerHTML = "";
+    defaultItems.forEach((i) => addRow(i, true));
+    update();
+  }
+
+  fields.forEach((el) => {
+    el.addEventListener("input", update);
+    el.addEventListener("paste", (e) => {
+      e.preventDefault();
+      document.execCommand("insertText", false, (e.clipboardData || window.clipboardData).getData("text"));
+    });
+  });
+  document.getElementById("vatToggle").addEventListener("change", update);
+  load();
+</script>
+</body>
+</html>
