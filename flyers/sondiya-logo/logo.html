@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sondiya Logo</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --charcoal: #2f2b28;
+    --taupe: #a8988a;
+    --sand: #e9e1d6;
+    --cream: #f7f3ee;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: Outfit, sans-serif; background: #fff; }
+
+  /* Each logo variant is its own block so it can be screenshotted alone. */
+  .logo { display: inline-flex; align-items: center; padding: 40px; }
+
+  .wordmark { display: flex; flex-direction: column; }
+  .name { font-weight: 500; letter-spacing: .28em; line-height: 1; color: var(--charcoal); }
+  .tag { font-weight: 400; letter-spacing: .32em; color: var(--taupe); }
+
+  /* horizontal */
+  .h { gap: 34px; }
+  .h svg { width: 120px; height: 140px; }
+  .h .name { font-size: 78px; margin-right: -.28em; }
+  .h .tag { font-size: 18.5px; margin-top: 16px; }
+
+  /* stacked */
+  .s { flex-direction: column; text-align: center; gap: 26px; }
+  .s svg { width: 150px; height: 175px; }
+  .s .wordmark { align-items: center; }
+  .s .name { font-size: 72px; margin-right: -.28em; }
+  .s .tag { font-size: 17px; margin-top: 14px; margin-right: -.32em; }
+
+  /* icon */
+  .i svg { width: 400px; height: 400px; }
+
+  /* reversed, on dark */
+  .dark { background: var(--charcoal); }
+  .dark .name { color: var(--cream); }
+  .dark .tag { color: var(--taupe); }
+
+  /* presentation sheet */
+  .sheet { width: 1600px; padding: 80px; background: var(--cream); display: grid; gap: 40px; }
+  .sheet h2 { font-weight: 500; font-size: 18px; letter-spacing: .25em; color: var(--taupe); text-transform: uppercase; }
+  .panel { background: #fff; border-radius: 24px; display: grid; place-items: center; padding: 50px; }
+  .panel.dark { background: var(--charcoal); }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  .swatches { display: flex; gap: 20px; }
+  .sw { flex: 1; border-radius: 18px; height: 140px; padding: 18px; display: flex; flex-direction: column; justify-content: flex-end; font-size: 18px; }
+  .sw b { font-weight: 500; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <!-- Mark: an egg with a flowing S cut through it -->
+    <symbol id="mark" viewBox="0 0 120 140">
+      <path d="M60 4C30 4 6 52 6 86c0 30 24 50 54 50s54-20 54-50C114 52 90 4 60 4Z" fill="var(--mark-fill, #2f2b28)"/>
+      <path d="M82 63c-6-10-17-13-28-10-13 4-15 20-2 26l18 8c13 6 10 24-4 28-11 3-23-1-29-11"
+            fill="none" stroke="var(--mark-s, #e9e1d6)" stroke-width="11" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="sheet" id="sheet">
+  <h2>Sondiya — Logo</h2>
+  <div class="panel">
+    <div class="logo h" id="horizontal">
+      <svg><use href="#mark"/></svg>
+      <div class="wordmark"><span class="name">SONDIYA</span><span class="tag">MULTI PURPOSE ENTERPRISE</span></div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="panel">
+      <div class="logo s" id="stacked">
+        <svg><use href="#mark"/></svg>
+        <div class="wordmark"><span class="name">SONDIYA</span><span class="tag">MULTI PURPOSE ENTERPRISE</span></div>
+      </div>
+    </div>
+    <div class="panel dark" style="--mark-fill:#e9e1d6; --mark-s:#2f2b28;">
+      <div class="logo s dark" id="stacked-dark">
+        <svg><use href="#mark"/></svg>
+        <div class="wordmark"><span class="name">SONDIYA</span><span class="tag">MULTI PURPOSE ENTERPRISE</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="swatches">
+    <div class="sw" style="background:#2f2b28;color:#f7f3ee"><b>Charcoal</b>#2F2B28</div>
+    <div class="sw" style="background:#a8988a;color:#fff"><b>Taupe</b>#A8988A</div>
+    <div class="sw" style="background:#e9e1d6;color:#2f2b28"><b>Sand</b>#E9E1D6</div>
+    <div class="sw" style="background:#f7f3ee;color:#2f2b28;border:1px solid #e2dad0"><b>Cream</b>#F7F3EE</div>
+  </div>
+</div>
+
+<div class="logo i" id="icon"><svg><use href="#mark"/></svg></div>
+
+</body>
+</html>
