@@ -77,13 +77,12 @@
   .add { margin-top: 3mm; align-self: flex-start; font: 500 3.4mm Outfit, sans-serif; color: var(--taupe-dark); background: none; border: .3mm dashed var(--taupe); border-radius: 99px; padding: 1.6mm 4mm; cursor: pointer; }
 
   .bottom { display: grid; grid-template-columns: 1fr 72mm; gap: 10mm; margin-top: 8mm; align-items: start; }
-  .totals { display: grid; grid-template-columns: 1fr auto; gap: 2.4mm 4mm; }
+  .totals { display: grid; }
   .totals dt { color: var(--muted); }
   .totals dd { text-align: right; font-weight: 500; }
-  .totals .grand { margin-top: 1.5mm; padding: 3.5mm 4mm; background: var(--sand); border-radius: 2mm; display: flex; justify-content: space-between; align-items: baseline; grid-column: 1 / -1; }
+  .totals .grand { padding: 3.5mm 4mm; background: var(--sand); border-radius: 2mm; display: flex; justify-content: space-between; align-items: baseline; grid-column: 1 / -1; }
   .totals .grand span { font-size: 3mm; letter-spacing: .22em; text-transform: uppercase; font-weight: 500; }
   .totals .grand strong { font-size: 7mm; font-weight: 600; }
-  .vat-row[hidden] { display: none; }
 
   .pay { background: var(--cream); border-radius: 3mm; padding: 5mm; }
   .pay dl { display: grid; grid-template-columns: 30mm 1fr; gap: 1.6mm 3mm; }
@@ -116,13 +115,14 @@
   }
   @media screen and (max-width: 840px) { .page { zoom: calc(100vw / 840px); } }
 </style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 </head>
 <body>
 
 <div class="toolbar">
   <p>Click any text to edit. Totals update automatically.</p>
-  <label><input type="checkbox" id="vatToggle"> Add VAT (15%)</label>
-  <button class="btn" onclick="window.print()">Print / Save as PDF</button>
+  <button class="btn" id="downloadBtn" onclick="downloadPdf()">Download PDF</button>
+  <button class="btn ghost" onclick="window.print()">Print</button>
   <button class="btn ghost" onclick="newInvoice()">New invoice</button>
 </div>
 
@@ -187,8 +187,6 @@
       </div>
     </div>
     <dl class="totals">
-      <dt>Subtotal</dt><dd id="subtotal">R 0.00</dd>
-      <dt class="vat-row" hidden>VAT (15%)</dt><dd class="vat-row" id="vat" hidden>R 0.00</dd>
       <div class="grand"><span>Total due</span><strong id="total">R 0.00</strong></div>
     </dl>
   </section>
@@ -201,7 +199,6 @@
 
 <script>
   const KEY = "sondiya-invoice-v1";
-  const VAT_RATE = 0.15;
   const defaultItems = [
     { d: "Broiler chicken (live)", q: "", p: "" },
     { d: "Skinned & dressed chicken", q: "", p: "" },
@@ -248,19 +245,14 @@
       tr.querySelector(".amt").textContent = amt ? money(amt) : "";
       sub += amt;
     });
-    const vatOn = document.getElementById("vatToggle").checked;
-    const vat = vatOn ? sub * VAT_RATE : 0;
-    document.querySelectorAll(".vat-row").forEach((e) => (e.hidden = !vatOn));
-    document.getElementById("subtotal").textContent = money(sub);
-    document.getElementById("vat").textContent = money(vat);
-    document.getElementById("total").textContent = money(sub + vat);
+    document.getElementById("total").textContent = money(sub);
     document.getElementById("ref").textContent = document.querySelector('[data-key="number"]').textContent.trim();
     save();
   }
 
   function save() {
     try {
-      const data = { fields: {}, items: [], vat: document.getElementById("vatToggle").checked };
+      const data = { fields: {}, items: [] };
       fields.forEach((el) => (data.fields[el.dataset.key] = el.innerHTML));
       tbody.querySelectorAll("tr").forEach((tr) =>
         data.items.push({ d: tr.querySelector(".d").value, q: tr.querySelector(".q").value, p: tr.querySelector(".p").value }));
@@ -280,7 +272,6 @@
     try { data = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) {}
     if (data) {
       fields.forEach((el) => { if (data.fields[el.dataset.key] != null) el.innerHTML = data.fields[el.dataset.key]; });
-      document.getElementById("vatToggle").checked = !!data.vat;
       (data.items.length ? data.items : defaultItems).forEach((i) => addRow(i, true));
     } else {
       setDates();
@@ -309,7 +300,58 @@
       document.execCommand("insertText", false, (e.clipboardData || window.clipboardData).getData("text"));
     });
   });
-  document.getElementById("vatToggle").addEventListener("change", update);
+  // Saves the invoice as a PDF file named after the invoice number.
+  async function downloadPdf() {
+    if (!window.html2pdf) { alert("The PDF tool couldn't load. Check your internet connection, or use Print and choose 'Save as PDF'."); return; }
+    const btn = document.getElementById("downloadBtn");
+    btn.disabled = true; btn.textContent = "Preparing…";
+    const page = document.querySelector(".page");
+    // Work on a copy so the editable page is left untouched: swap inputs for plain text, drop the editing controls.
+    const copy = page.cloneNode(true);
+    copy.querySelectorAll("tbody tr").forEach((tr, i) => {
+      const src = tbody.querySelectorAll("tr")[i];
+      tr.querySelectorAll("input").forEach((inp, j) => {
+        const span = document.createElement("span");
+        span.textContent = src.querySelectorAll("input")[j].value;
+        inp.replaceWith(span);
+      });
+    });
+    copy.querySelectorAll(".remove, .add, .col-x").forEach((e) => e.remove());
+    copy.querySelectorAll("[contenteditable]").forEach((e) => e.removeAttribute("contenteditable"));
+    // The PDF renderer can't draw inline SVG reliably, so use the logo as an image.
+    const svg = copy.querySelector(".brand svg");
+    const logo = new Image();
+    logo.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(
+      svg.outerHTML.replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" width="240" height="280" '));
+    logo.style.cssText = "width:14mm;height:16.3mm;display:block";
+    svg.replaceWith(logo);
+    await logo.decode().catch(() => {});
+    // Draw the dark header as one bar behind the cells, so no seams show between columns.
+    const table = copy.querySelector("table");
+    table.style.cssText = "border-collapse:separate;border-spacing:0";
+    const thead = copy.querySelector("thead");
+    thead.style.cssText = "background:#2f2b28";
+    copy.querySelectorAll("thead th").forEach((th) => (th.style.background = "transparent"));
+    copy.querySelectorAll("tbody td").forEach((td) => (td.style.borderBottom = ".3mm solid #e6dfd5"));
+    copy.style.cssText = "margin:0;box-shadow:none;width:210mm;height:295mm;min-height:0;zoom:1";
+    const holder = document.createElement("div");
+    holder.style.cssText = "position:fixed;left:-10000px;top:0;background:#fff";
+    holder.appendChild(copy); document.body.appendChild(holder);
+    const number = document.querySelector('[data-key="number"]').textContent.trim() || "invoice";
+    const client = document.querySelector('[data-key="client"]').textContent.trim();
+    const filename = ("Sondiya " + number + (client ? " " + client : "")).replace(/[^\w\- ]+/g, "").trim().replace(/\s+/g, "-") + ".pdf";
+    try {
+      await html2pdf().set({
+        margin: 0, filename,
+        image: { type: "jpeg", quality: 0.95 },
+        html2canvas: { scale: 2, useCORS: true, backgroundColor: "#ffffff" },
+        jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },
+      }).from(copy).save();
+    } finally {
+      holder.remove(); btn.disabled = false; btn.textContent = "Download PDF";
+    }
+  }
+
   load();
 </script>
 </body>
