@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Moments Framed — A4 Flyer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #d40511;
+    --yellow: #ffcc00;
+    --navy: #14306e;
+    --ink: #1b1b1f;
+    --muted: #5d6170;
+    --paper: #ffffff;
+    --soft: #f5f3ee;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #d9d9de; }
+  body { font-family: Inter, "Helvetica Neue", Arial, sans-serif; color: var(--ink); }
+
+  @page { size: A4 portrait; margin: 0; }
+
+  /* ---------- Toolbar (screen only) ---------- */
+  .toolbar {
+    position: sticky; top: 0; z-index: 10;
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center;
+    padding: 10px 16px; background: #fff; border-bottom: 1px solid #ddd;
+    font-size: 14px;
+  }
+  .toolbar p { color: var(--muted); }
+  .toolbar button {
+    font: 600 14px Inter, sans-serif; padding: 8px 16px; border-radius: 999px; cursor: pointer;
+    border: 1px solid var(--navy); background: var(--navy); color: #fff;
+  }
+  .toolbar button.ghost { background: #fff; color: var(--navy); }
+
+  /* ---------- A4 sheet ---------- */
+  .sheet {
+    width: 210mm; height: 297mm; margin: 24px auto; background: var(--paper);
+    box-shadow: 0 10px 40px rgba(0,0,0,.18);
+    display: flex; flex-direction: column; overflow: hidden; position: relative;
+  }
+  .inner { padding: 0 12mm; }
+
+  header { display: flex; justify-content: center; padding: 8mm 12mm 4mm; }
+  header img { height: 21mm; }
+
+  .headline { text-align: center; padding: 1mm 12mm 5mm; }
+  .headline h1 {
+    font-family: Poppins, Inter, sans-serif; font-weight: 800; letter-spacing: -0.02em;
+    font-size: 15.5mm; line-height: 1; color: var(--ink);
+  }
+  .headline h1 span { color: var(--red); }
+  .headline p { margin-top: 2.5mm; font-size: 5mm; color: var(--muted); }
+
+  .hero { position: relative; margin: 0 12mm; height: 84mm; border-radius: 5mm; overflow: hidden; }
+  .hero img { width: 100%; height: 100%; object-fit: cover; object-position: center 40%; display: block; }
+
+  .offer {
+    position: relative; margin: -9mm auto 0; width: max-content; max-width: 176mm;
+    background: var(--red); color: #fff; border-radius: 999px;
+    padding: 3.6mm 9mm; text-align: center; box-shadow: 0 2mm 5mm rgba(212,5,17,.28);
+    font-family: Poppins, Inter, sans-serif; font-weight: 700; font-size: 6.4mm; letter-spacing: -0.01em;
+  }
+  .offer b { color: var(--yellow); }
+
+  .prices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5mm; margin: 7mm 12mm 0; }
+  .price {
+    border: 0.4mm solid #e7e3da; border-radius: 4mm; padding: 4mm 3mm 3.6mm; text-align: center; background: var(--soft);
+  }
+  .price .size { font-family: Poppins, Inter, sans-serif; font-weight: 600; font-size: 5mm; }
+  .price .label { font-size: 3.2mm; color: var(--muted); margin-top: .5mm; }
+  .price .amount {
+    font-family: Poppins, Inter, sans-serif; font-weight: 800; font-size: 11mm; line-height: 1.1; color: var(--red); margin-top: 1.5mm;
+  }
+
+  .strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; margin: 6mm 12mm 0; }
+  .strip img { width: 100%; height: 40mm; object-fit: cover; border-radius: 3mm; display: block; }
+  .strip img:nth-child(2) { object-position: 70% 75%; }
+
+  .perks { display: flex; justify-content: center; gap: 9mm; margin-top: 5mm; font-size: 3.6mm; font-weight: 600; color: var(--navy); }
+  .perks span::before { content: ""; display: inline-block; width: 2mm; height: 2mm; border-radius: 50%; background: var(--yellow); margin-right: 2mm; vertical-align: middle; }
+
+  footer {
+    margin-top: auto; background: var(--navy); color: #fff;
+    padding: 6mm 12mm; display: grid; grid-template-columns: 1fr 1fr; gap: 3mm 8mm; align-items: center;
+  }
+  footer .store { grid-column: 1 / -1; font-family: Poppins, Inter, sans-serif; font-weight: 700; font-size: 5.4mm; }
+  footer .row { display: flex; gap: 2.5mm; align-items: flex-start; font-size: 3.8mm; line-height: 1.35; }
+  footer svg { flex: none; width: 4.6mm; height: 4.6mm; margin-top: .2mm; }
+
+  /* Editable fields: hint on screen, invisible in print */
+  [contenteditable] { outline: none; border-radius: 1mm; transition: box-shadow .15s; }
+  @media screen {
+    body.editing [contenteditable] { box-shadow: 0 0 0 .35mm rgba(20,48,110,.35); }
+    body.editing footer [contenteditable] { box-shadow: 0 0 0 .35mm rgba(255,204,0,.7); }
+    [contenteditable]:focus { box-shadow: 0 0 0 .6mm var(--yellow) !important; }
+  }
+
+  @media print {
+    html, body { background: #fff; }
+    .toolbar { display: none; }
+    .sheet { margin: 0; box-shadow: none; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+
+  /* Small screens: scale the sheet to fit */
+  @media screen and (max-width: 840px) {
+    .sheet { zoom: calc(100vw / 840px); }
+  }
+</style>
+</head>
+<body class="editing">
+
+<div class="toolbar">
+  <p>Click any outlined text to edit your store's prices and details.</p>
+  <button onclick="window.print()">Print / Save as PDF</button>
+  <button class="ghost" onclick="toggleOutlines()">Hide outlines</button>
+  <button class="ghost" onclick="resetFlyer()">Reset</button>
+</div>
+
+<main class="sheet">
+  <header>
+    <img src="images/logo.png" alt="DHL Retail Outlet · 3@1 Business Centre · PhotoMe Digital Moments">
+  </header>
+
+  <section class="headline">
+    <h1>Your moments, <span>framed.</span></h1>
+    <p data-key="tagline" contenteditable>Printed and framed in store, while you wait.</p>
+  </section>
+
+  <div class="hero">
+    <img src="images/family-dog.jpg" alt="Woman hugging her dog below framed family photos">
+  </div>
+
+  <div class="offer" data-key="offer" contenteditable>Buy a frame, get your photo printed <b>FREE</b></div>
+
+  <section class="prices">
+    <div class="price">
+      <div class="size" data-key="size1" contenteditable>6 × 4</div>
+      <div class="label">frame + free print</div>
+      <div class="amount" data-key="price1" contenteditable>R59</div>
+    </div>
+    <div class="price">
+      <div class="size" data-key="size2" contenteditable>6 × 8</div>
+      <div class="label">frame + free print</div>
+      <div class="amount" data-key="price2" contenteditable>R79</div>
+    </div>
+    <div class="price">
+      <div class="size" data-key="size3" contenteditable>A4</div>
+      <div class="label">frame + free print</div>
+      <div class="amount" data-key="price3" contenteditable>R119</div>
+    </div>
+  </section>
+
+  <section class="strip">
+    <img src="images/kids-beach.jpg" alt="Hands holding a framed photo of two children on a beach">
+    <img src="images/hanging-frame.jpg" alt="Woman hanging a framed photo of a father and son">
+    <img src="images/camera.jpg" alt="Framed photo of a woman with a camera">
+  </section>
+
+  <div class="perks">
+    <span>Quality prints</span>
+    <span>Durable frames</span>
+    <span>Perfect for gifts</span>
+  </div>
+
+  <footer>
+    <div class="store" data-key="store" contenteditable>Store name</div>
+    <div class="row">
+      <svg viewBox="0 0 24 24" fill="#25d366" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1a17 17 0 0 1-1.8-.7 13.6 13.6 0 0 1-5.2-4.6c-.4-.5-1.2-1.6-1.2-3.1s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.2.2-.3.3-.1.6s.8 1.3 1.7 2.1c1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l1-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.8-.1 1.5Z"/></svg>
+      <div data-key="whatsapp" contenteditable>WhatsApp 0XX XXX XXXX</div>
+    </div>
+    <div class="row">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#ffcc00" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      <div data-key="hours" contenteditable>Mon–Fri 08:00–17:00<br>Sat 08:00–13:00</div>
+    </div>
+    <div class="row" style="grid-column: 1 / -1">
+      <svg viewBox="0 0 24 24" fill="#ffcc00" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>
+      <div data-key="address" contenteditable>Shop number, centre name, street, town</div>
+    </div>
+  </footer>
+</main>
+
+<script>
+  // Each store's edits are remembered in this browser only.
+  const KEY = "frame-flyer-v1";
+  const fields = document.querySelectorAll("[data-key]");
+  const defaults = {};
+  fields.forEach((el) => (defaults[el.dataset.key] = el.innerHTML));
+
+  function load() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(KEY) || "{}");
+      fields.forEach((el) => { if (saved[el.dataset.key] != null) el.innerHTML = saved[el.dataset.key]; });
+    } catch (e) {}
+  }
+  function save() {
+    try {
+      const data = {};
+      fields.forEach((el) => (data[el.dataset.key] = el.innerHTML));
+      localStorage.setItem(KEY, JSON.stringify(data));
+    } catch (e) {}
+  }
+  function resetFlyer() {
+    if (!confirm("Reset all text to the original placeholders?")) return;
+    fields.forEach((el) => (el.innerHTML = defaults[el.dataset.key]));
+    try { localStorage.removeItem(KEY); } catch (e) {}
+  }
+  function toggleOutlines() {
+    const on = document.body.classList.toggle("editing");
+    event.target.textContent = on ? "Hide outlines" : "Show outlines";
+  }
+  // Paste as plain text so formatting from other apps doesn't break the layout.
+  fields.forEach((el) => {
+    el.addEventListener("input", save);
+    el.addEventListener("paste", (e) => {
+      e.preventDefault();
+      document.execCommand("insertText", false, (e.clipboardData || window.clipboardData).getData("text"));
+    });
+  });
+  load();
+</script>
+</body>
+</html>
