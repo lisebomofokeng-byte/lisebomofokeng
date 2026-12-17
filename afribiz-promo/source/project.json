@@ -1,0 +1,274 @@
+{
+  "_comment": "Afribiz Connect - 'While Everyone Takes a Holiday' 40s 9:16 promo. Editable timeline: change copy, timings, footage files, grades and voice-over placement here, then re-run build.sh.",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "duration": 40.0,
+  "beat": 0.52,
+  "grades": {
+    "night": "eq=contrast=1.10:saturation=0.70:brightness=-0.04:gamma=0.95,colorbalance=rs=-0.06:gs=0.02:bs=0.12:rm=-0.04:bm=0.06:rh=0.02:bh=-0.02",
+    "office": "eq=contrast=1.08:saturation=0.85:brightness=-0.02,colorbalance=rs=-0.05:gs=0.02:bs=0.08:rm=-0.02:gm=0.01:bm=0.03:rh=0.03:gh=0.01",
+    "tech": "eq=contrast=1.10:saturation=0.90:brightness=-0.03,colorbalance=rs=-0.08:gs=0.03:bs=0.10:rm=-0.03:bm=0.04",
+    "warm": "eq=contrast=1.06:saturation=0.95:brightness=0.00,colorbalance=rs=-0.04:gs=0.01:bs=0.06:rh=0.04:gh=0.02",
+    "endbg": "eq=contrast=1.05:saturation=0.60:brightness=-0.06,colorbalance=rs=-0.08:gs=0.02:bs=0.14"
+  },
+  "shots": [
+    {"id": "s1a", "src": "footage/s1a", "in": 0.0, "start": 0.0, "end": 2.8, "grade": "night", "zoom": [ 1.06, 1.16 ], "pan": [ 0.0, -0.3 ], "trans": "cut", "cx": 0.62},
+    {"id": "s1b", "src": "footage/s1b", "in": 0.0, "start": 2.6, "end": 5.4, "grade": "night", "zoom": [ 1.1, 1.0 ], "pan": [ 0.2, 0.0 ], "trans": "xfade", "tdur": 0.2, "cx": 0.5},
+    {"id": "s2a", "src": "footage/s2a", "in": 0.0, "start": 5.2, "end": 8.0, "grade": "office", "zoom": [ 1.02, 1.1 ], "pan": [ 0.0, 0.0 ], "trans": "flash", "tdur": 0.3, "cx": 0.4},
+    {"id": "s2b", "src": "footage/s2b", "in": 0.0, "start": 7.8, "end": 10.6, "grade": "office", "zoom": [ 1.08, 1.0 ], "pan": [ -0.2, 0.0 ], "trans": "xfade", "tdur": 0.2, "cx": 0.58},
+    {"id": "sv1", "src": "footage/sv1", "in": 0.0, "start": 10.4, "end": 12.25, "grade": "tech", "zoom": [ 1.0, 1.08 ], "pan": [ 0.0, 0.2 ], "trans": "wipe", "tdur": 0.36, "cx": 0.5},
+    {"id": "sv2", "src": "footage/sv2", "in": 0.0, "start": 12.05, "end": 14.35, "grade": "tech", "zoom": [ 1.08, 1.0 ], "pan": [ 0.3, 0.0 ], "trans": "wipe", "tdur": 0.36, "cx": 0.5},
+    {"id": "sv4", "src": "footage/sv4", "in": 0.0, "start": 14.15, "end": 16.65, "grade": "office", "zoom": [ 1.08, 1.0 ], "pan": [ -0.3, 0.0 ], "trans": "wipe", "tdur": 0.36, "cx": 0.5},
+    {"id": "sv3", "src": "footage/sv3", "in": 0.0, "start": 16.45, "end": 18.95, "grade": "office", "zoom": [ 1.0, 1.08 ], "pan": [ 0.0, -0.2 ], "trans": "wipe", "tdur": 0.36, "cx": 0.45},
+    {"id": "sv5", "src": "footage/sv5", "in": 0.0, "start": 18.75, "end": 21.25, "grade": "tech", "zoom": [ 1.0, 1.1 ], "pan": [ 0.0, 0.0 ], "trans": "wipe", "tdur": 0.36, "cx": 0.7},
+    {"id": "sv6", "src": "footage/sv6", "in": 0.0, "start": 21.05, "end": 23.5, "grade": "tech", "zoom": [ 1.08, 1.0 ], "pan": [ 0.2, 0.2 ], "trans": "wipe", "tdur": 0.36, "cx": 0.55},
+    {"id": "svr", "src": "footage/sv1", "in": 6.5, "start": 23.3, "end": 27.24, "grade": "tech", "zoom": [ 1.1, 1.0 ], "pan": [ 0.0, 0.0 ], "trans": "wipe", "tdur": 0.36, "cx": 0.5},
+    {"id": "s4a", "src": "footage/s4a", "in": 0.0, "start": 27.04, "end": 30.88, "grade": "warm", "zoom": [ 1.0, 1.1 ], "pan": [ 0.0, 0.0 ], "trans": "flash", "tdur": 0.3, "cx": 0.38},
+    {"id": "s4b", "src": "footage/s4b", "in": 0.0, "start": 30.68, "end": 33.48, "grade": "warm", "zoom": [ 1.1, 1.0 ], "pan": [ 0.0, 0.2 ], "trans": "xfade", "tdur": 0.24, "cx": 0.62},
+    {"id": "s5", "src": "footage/s5", "in": 0.0, "start": 33.28, "end": 40.0, "grade": "endbg", "zoom": [ 1.0, 1.1 ], "pan": [ 0.0, 0.0 ], "trans": "xfade", "tdur": 0.3, "cx": 0.5}
+  ],
+  "texts": [
+    {
+      "t0": 0.45,
+      "t1": 5.05,
+      "x": 96,
+      "y": 620,
+      "anim": "rise",
+      "stagger": 0.14,
+      "lines": [
+        {
+          "text": "WHILE EVERYONE",
+          "style": "h1"
+        },
+        {
+          "text": "IS SWITCHING OFF",
+          "style": "h1",
+          "fx": {
+            "flicker": 3.05
+          }
+        },
+        {
+          "text": "THIS FESTIVE SEASON…",
+          "style": "h1"
+        }
+      ],
+      "kicker": {
+        "text": "DECEMBER · OUT OF OFFICE",
+        "t": 0.25
+      }
+    },
+    {
+      "t0": 5.55,
+      "t1": 10.15,
+      "x": 96,
+      "y": 640,
+      "anim": "rise",
+      "stagger": 0.14,
+      "lines": [
+        {
+          "text": "WHAT IF YOU",
+          "style": "h1"
+        },
+        {
+          "text": "USED THIS TIME",
+          "style": "h1"
+        },
+        {
+          "text": "TO GET AHEAD?",
+          "style": "h1g"
+        }
+      ],
+      "kicker": {
+        "text": "THE OPPORTUNITY",
+        "t": 5.4
+      }
+    },
+    {
+      "t0": 27.25,
+      "t1": 30.5,
+      "x": 96,
+      "y": 600,
+      "anim": "rise",
+      "stagger": 0.12,
+      "lines": [
+        {
+          "text": "DON’T WAIT",
+          "style": "h1"
+        },
+        {
+          "text": "UNTIL JANUARY",
+          "style": "h1",
+          "fx": {
+            "strike": 28.25,
+            "strike_from": 6
+          }
+        },
+        {
+          "text": "TO INVEST IN",
+          "style": "h1"
+        },
+        {
+          "text": "YOUR BUSINESS.",
+          "style": "h1"
+        }
+      ]
+    },
+    {
+      "t0": 30.7,
+      "t1": 33.2,
+      "x": 96,
+      "y": 760,
+      "anim": "track",
+      "stagger": 0.45,
+      "lines": [
+        {
+          "text": "PREPARE TODAY.",
+          "style": "h1xl"
+        },
+        {
+          "text": "GROW TOMORROW.",
+          "style": "h1xlg"
+        }
+      ]
+    },
+    {
+      "t0": 33.4,
+      "t1": 36.15,
+      "x": 96,
+      "y": 470,
+      "anim": "rise",
+      "stagger": 0.12,
+      "lines": [
+        {
+          "text": "MAKE",
+          "style": "h1"
+        },
+        {
+          "text": "2027",
+          "style": "mega"
+        },
+        {
+          "text": "YOUR BUSINESS’S",
+          "style": "h1"
+        },
+        {
+          "text": "BEST YEAR YET.",
+          "style": "h1"
+        }
+      ],
+      "sub": {
+        "text": "INVEST IN YOUR BUSINESS\nTHIS FESTIVE SEASON.",
+        "t": 34.25
+      }
+    }
+  ],
+  "services": {
+    "kicker": "AFRIBIZ CONNECT · WHAT WE BUILD",
+    "x": 96,
+    "icon_y": 560,
+    "title_y": 990,
+    "items": [
+      {
+        "t0": 10.4,
+        "t1": 12.05,
+        "icon": "web",
+        "title": [
+          "PROFESSIONAL",
+          "WEBSITE",
+          "DEVELOPMENT"
+        ]
+      },
+      {
+        "t0": 12.05,
+        "t1": 14.15,
+        "icon": "seo",
+        "title": [
+          "DIGITAL",
+          "MARKETING & SEO"
+        ]
+      },
+      {
+        "t0": 14.15,
+        "t1": 16.45,
+        "icon": "brand",
+        "title": [
+          "GRAPHIC DESIGN",
+          "& BRANDING"
+        ]
+      },
+      {
+        "t0": 16.45,
+        "t1": 18.75,
+        "icon": "social",
+        "title": [
+          "SOCIAL MEDIA",
+          "MANAGEMENT"
+        ]
+      },
+      {
+        "t0": 18.75,
+        "t1": 21.05,
+        "icon": "ai",
+        "title": [
+          "AI SOLUTIONS",
+          "& AI CHATBOTS"
+        ]
+      },
+      {
+        "t0": 21.05,
+        "t1": 23.3,
+        "icon": "software",
+        "title": [
+          "SOFTWARE",
+          "DEVELOPMENT"
+        ]
+      }
+    ],
+    "recap": {
+      "t0": 23.3,
+      "t1": 27.04,
+      "grid_y": 560,
+      "lines": [
+        {
+          "text": "BUILD FOR",
+          "style": "h1"
+        },
+        {
+          "text": "THE FUTURE.",
+          "style": "h1g"
+        }
+      ],
+      "y": 1000
+    }
+  },
+  "endcard": {
+    "t0": 36.4,
+    "logo": "assets/afribiz_connect_logo.png",
+    "logo_width": 1000,
+    "logo_cy": 800,
+    "tagline": [
+      "LET’S BUILD YOUR BUSINESS",
+      "FOR TOMORROW."
+    ],
+    "tagline_t": 37.15,
+    "contact": "info@afribizconnect.co.za  ·  +27 65 332 1150  ·  @afribizconnect_",
+    "contact_t": 37.9
+  },
+  "voiceover": {
+    "lines": [
+      {"id": "L1", "at": 0.4, "text": "While everyone is switching off this festive season, what if your business could get ahead?"},
+      {"id": "L2", "at": 5.55, "text": "The end of the year isn't the end of opportunity. It's your chance to prepare for what's next."},
+      {"id": "L3a", "at": 10.5, "text": "From professional websites and digital marketing,"},
+      {"id": "L3b", "at": 14.4, "text": "to branding,"},
+      {"id": "L3c", "at": 16.7, "text": "social media management,"},
+      {"id": "L3d", "at": 19.0, "text": "AI solutions,"},
+      {"id": "L3e", "at": 21.3, "text": "and software development,"},
+      {"id": "L3f", "at": 23.55, "text": "Afribiz Connect helps businesses build for the future."},
+      {"id": "L4", "at": 27.15, "text": "Don't wait until January to invest in your business."},
+      {"id": "L5", "at": 30.75, "text": "Prepare today. Grow tomorrow."},
+      {"id": "L6", "at": 33.0, "text": "Make 2027 your business's best year yet."},
+      {"id": "L7", "at": 36.6, "text": "Afribiz Connect. Let's build your business for tomorrow."}
+    ]
+  }
+}
