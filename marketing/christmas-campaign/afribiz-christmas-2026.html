@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Afribiz Connect – Give Your Business the Gift of Growth</title>
+<!--
+  EDITABLE LINKEDIN GRAPHIC · 1080 × 1080
+  ─────────────────────────────────────────
+  • Logo: save your logo file next to this HTML as "afribiz-logo.png"
+    (or change the src in the <img class="logo"> tag). It keeps its own
+    proportions (max-height 64px) and is never recoloured.
+    Until a logo file is present, a text wordmark is shown in its place.
+  • Colours: edit the CSS variables in :root.
+  • Text: every piece of copy is plain HTML below — edit it directly.
+  • Export: open in Chrome, or run export.mjs next to this file
+    (node export.mjs) to produce the PNG files.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --forest:#062A1E;      /* deep forest green  */
+    --forest-2:#0A3A29;
+    --emerald:#0E7A55;     /* emerald green      */
+    --emerald-2:#14A06E;
+    --gold:#D4AF5A;        /* metallic gold      */
+    --gold-hi:#F3DC97;
+    --gold-lo:#A9822F;
+    --cream:#FBF5E6;       /* warm cream         */
+    --cream-dim:rgba(251,245,230,.78);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#111}
+  .canvas{
+    position:relative;width:1080px;height:1080px;overflow:hidden;
+    font-family:'Montserrat',system-ui,sans-serif;color:var(--cream);
+    background:
+      radial-gradient(900px 700px at 78% 38%, rgba(20,160,110,.30), transparent 60%),
+      radial-gradient(700px 600px at 10% 100%, rgba(14,122,85,.25), transparent 60%),
+      linear-gradient(160deg,#0B3A2A 0%, var(--forest) 55%, #041C14 100%);
+  }
+  /* background lattice + borders */
+  .bg-svg{position:absolute;inset:0;pointer-events:none}
+
+  /* ── header ── */
+  .header{position:absolute;top:60px;left:80px;right:80px;height:72px;
+    display:flex;align-items:center;justify-content:space-between}
+  .logo{height:72px;max-width:300px;width:auto;height:auto;display:block}
+  .wordmark{display:none;align-items:center;gap:12px}
+  .wordmark .mark{width:44px;height:44px}
+  .wordmark .name{font-weight:700;font-size:22px;letter-spacing:.5px}
+  .wordmark .name b{color:var(--gold);font-weight:700}
+  .tag{font-size:12.5px;font-weight:600;letter-spacing:3.2px;text-transform:uppercase;
+    color:var(--gold);display:flex;align-items:center;gap:10px}
+  .tag::before{content:"";width:28px;height:1px;background:var(--gold)}
+
+  /* ── headline block ── */
+  .copy{position:absolute;left:80px;top:212px;width:640px}
+  .eyebrow{display:flex;align-items:center;gap:12px;
+    font-size:13px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:28px}
+  .eyebrow svg{width:12px;height:12px}
+  h1{font-family:'Playfair Display',Georgia,serif;font-weight:800;
+    font-size:80px;line-height:.98;letter-spacing:-.5px;text-transform:uppercase;color:var(--cream)}
+  h1 .gold{
+    background:linear-gradient(180deg,var(--gold-hi) 0%,var(--gold) 55%,var(--gold-lo) 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .rule{width:84px;height:3px;margin:30px 0 22px;
+    background:linear-gradient(90deg,var(--gold-hi),var(--gold-lo));border-radius:2px}
+  .lead{font-size:20px;line-height:1.6;color:var(--cream-dim);font-weight:400;max-width:470px}
+  .lead strong{color:var(--cream);font-weight:600}
+
+  /* ── tree ── */
+  .tree{position:absolute;right:58px;top:186px;width:380px;height:494px}
+
+  /* ── services ── */
+  .services{position:absolute;left:80px;right:80px;top:736px}
+  .services h2{font-size:12.5px;font-weight:600;letter-spacing:3.5px;text-transform:uppercase;
+    color:var(--gold);margin-bottom:22px;display:flex;align-items:center;gap:14px}
+  .services h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(212,175,90,.6),transparent)}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);column-gap:28px;row-gap:22px}
+  .svc{display:flex;align-items:center;gap:14px}
+  .ico{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(212,175,90,.55);background:rgba(14,122,85,.25)}
+  .ico svg{width:20px;height:20px;stroke:var(--gold-hi);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .svc span{font-size:16.5px;font-weight:500;line-height:1.3;color:var(--cream)}
+
+  /* ── CTA row ── */
+  .cta-row{position:absolute;left:80px;right:80px;top:922px;display:flex;align-items:center;justify-content:space-between}
+  .cta{display:inline-flex;align-items:center;gap:14px;padding:19px 32px;border-radius:60px;
+    background:linear-gradient(180deg,var(--gold-hi) 0%,var(--gold) 50%,var(--gold-lo) 100%);
+    color:var(--forest);font-weight:700;font-size:18px;letter-spacing:2.2px;text-transform:uppercase;
+    box-shadow:0 10px 30px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.5)}
+  .cta svg{width:22px;height:22px;stroke:var(--forest);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+  .signoff{text-align:right;font-size:14px;line-height:1.5;color:var(--cream-dim)}
+  .signoff em{font-family:'Playfair Display',serif;font-style:italic;font-size:19px;color:var(--gold-hi);display:block}
+</style>
+</head>
+<body>
+<div class="canvas" id="canvas">
+
+  <!-- ═════ BACKGROUND: African geometric lattice + borders ═════ -->
+  <svg class="bg-svg" viewBox="0 0 1080 1080" aria-hidden="true">
+    <defs>
+      <!-- mudcloth-inspired diamond lattice -->
+      <pattern id="lattice" width="60" height="60" patternUnits="userSpaceOnUse">
+        <path d="M30 0 L60 30 L30 60 L0 30 Z" fill="none" stroke="#D4AF5A" stroke-width="1"/>
+        <path d="M30 18 L42 30 L30 42 L18 30 Z" fill="none" stroke="#D4AF5A" stroke-width=".8"/>
+        <circle cx="30" cy="30" r="2" fill="#D4AF5A"/>
+      </pattern>
+      <!-- kente-inspired band: triangles + bars -->
+      <pattern id="band" width="40" height="10" patternUnits="userSpaceOnUse">
+        <path d="M0 10 L10 0 L20 10 Z" fill="#D4AF5A"/>
+        <path d="M20 0 L30 10 L40 0 Z" fill="#D4AF5A" opacity=".45"/>
+      </pattern>
+      <radialGradient id="fadeTL" cx="0" cy="0" r="1">
+        <stop offset="0" stop-color="#fff" stop-opacity="1"/>
+        <stop offset=".6" stop-color="#fff" stop-opacity=".25"/>
+        <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+      </radialGradient>
+      <mask id="latMask"><rect width="1080" height="1080" fill="url(#fadeTL)" transform="scale(1.3)"/></mask>
+      <radialGradient id="fadeBR" cx="1" cy="1" r="1">
+        <stop offset="0" stop-color="#fff" stop-opacity="1"/>
+        <stop offset=".5" stop-color="#fff" stop-opacity=".2"/>
+        <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+      </radialGradient>
+      <mask id="latMask2"><rect width="1080" height="1080" fill="url(#fadeBR)"/></mask>
+    </defs>
+    <rect width="1080" height="1080" fill="url(#lattice)" opacity=".035" mask="url(#latMask)"/>
+    <rect width="1080" height="1080" fill="url(#lattice)" opacity=".035" mask="url(#latMask2)"/>
+    <!-- inner frame -->
+    <rect x="32" y="32" width="1016" height="1016" fill="none" stroke="#D4AF5A" stroke-opacity=".22" stroke-width="1"/>
+    <!-- subtle kente-inspired accent band -->
+    <rect x="80" y="1012" width="920" height="10" fill="url(#band)" opacity=".4"/>
+  </svg>
+
+  <!-- ═════ HEADER: logo ═════ -->
+  <div class="header">
+    <!-- Replace afribiz-logo.png with your logo file. Original proportions & colours are preserved. -->
+    <img class="logo" src="afribiz-logo.png" alt="Afribiz Connect"
+         onerror="this.style.display='none';document.getElementById('wordmark').style.display='flex'">
+    <div class="wordmark" id="wordmark">
+      <svg class="mark" viewBox="0 0 44 44"><circle cx="22" cy="22" r="21" fill="none" stroke="#D4AF5A" stroke-width="1.5"/><path d="M22 9 L34 33 H10 Z" fill="none" stroke="#F3DC97" stroke-width="2" stroke-linejoin="round"/><path d="M16 26 H28" stroke="#F3DC97" stroke-width="2"/></svg>
+      <div class="name">AFRIBIZ <b>CONNECT</b></div>
+    </div>
+    <div class="tag">Season's Greetings</div>
+  </div>
+
+  <!-- ═════ HEADLINE ═════ -->
+  <div class="copy">
+    <div class="eyebrow">
+      <svg viewBox="0 0 24 24"><path d="M12 1 L14.2 9.8 L23 12 L14.2 14.2 L12 23 L9.8 14.2 L1 12 L9.8 9.8 Z" fill="#F3DC97"/></svg>
+      Christmas 2026
+    </div>
+    <h1>Give Your<br>Business the<br>Gift of <span class="gold">Growth!</span></h1>
+    <div class="rule"></div>
+    <p class="lead">The festive season is here, but it’s never too early to prepare for a <strong>bigger and better 2027.</strong></p>
+  </div>
+
+  <!-- ═════ DIGITAL GROWTH TREE ═════ -->
+  <svg class="tree" viewBox="0 0 400 520" aria-hidden="true">
+    <defs>
+      <linearGradient id="tierL" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#17A873"/><stop offset="1" stop-color="#0B5A3E"/>
+      </linearGradient>
+      <linearGradient id="tierR" x1="1" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#0E7A55"/><stop offset="1" stop-color="#073B29"/>
+      </linearGradient>
+      <linearGradient id="goldG" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#F3DC97"/><stop offset=".55" stop-color="#D4AF5A"/><stop offset="1" stop-color="#A9822F"/>
+      </linearGradient>
+      <radialGradient id="glow"><stop offset="0" stop-color="#F3DC97" stop-opacity=".95"/><stop offset=".35" stop-color="#F3DC97" stop-opacity=".35"/><stop offset="1" stop-color="#F3DC97" stop-opacity="0"/></radialGradient>
+      <radialGradient id="halo"><stop offset="0" stop-color="#14A06E" stop-opacity=".45"/><stop offset="1" stop-color="#14A06E" stop-opacity="0"/></radialGradient>
+      <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2"/></filter>
+      <!-- tiny mudcloth texture inside tiers -->
+      <pattern id="tex" width="16" height="16" patternUnits="userSpaceOnUse">
+        <path d="M0 8 L8 0 M8 16 L16 8" stroke="#F3DC97" stroke-width=".6" opacity=".18"/>
+      </pattern>
+      <!-- badge -->
+      <g id="badge"><circle r="21" fill="#062A1E" stroke="url(#goldG)" stroke-width="1.8"/><circle r="26" fill="none" stroke="#D4AF5A" stroke-opacity=".25"/></g>
+    </defs>
+
+    <!-- halo -->
+    <ellipse cx="200" cy="260" rx="200" ry="230" fill="url(#halo)" opacity=".7"/>
+
+    <!-- tiers (faceted: light left / dark right) -->
+    <g>
+      <!-- tier 3 (bottom) -->
+      <path d="M200 205 L30 382 L200 382 Z" fill="url(#tierL)"/>
+      <path d="M200 205 L370 382 L200 382 Z" fill="url(#tierR)"/>
+      <!-- tier 2 -->
+      <path d="M200 125 L68 276 L200 276 Z" fill="url(#tierL)"/>
+      <path d="M200 125 L332 276 L200 276 Z" fill="url(#tierR)"/>
+      <!-- tier 1 (top) -->
+      <path d="M200 58 L108 176 L200 176 Z" fill="url(#tierL)"/>
+      <path d="M200 58 L292 176 L200 176 Z" fill="url(#tierR)"/>
+      <!-- gold edge lines on tier bases -->
+      <g stroke="url(#goldG)" stroke-width="2" stroke-linecap="round">
+        <path d="M108 176 H292"/><path d="M68 276 H332"/><path d="M30 382 H370"/>
+      </g>
+    </g>
+
+    <!-- digital connection network -->
+    <g stroke="#F3DC97" stroke-width="1" stroke-opacity=".4" fill="none">
+      <path d="M200 58 L162 140 L238 130 L200 58"/>
+      <path d="M162 140 L120 232 L200 210 L276 240 L238 130"/>
+      <path d="M200 210 L162 140"/>
+      <path d="M120 232 L180 318 L270 335 L276 240"/>
+      <path d="M180 318 L200 210 L270 335"/>
+      
+    </g>
+    <!-- network nodes -->
+    <g fill="#F3DC97">
+      <circle cx="162" cy="140" r="3"/><circle cx="238" cy="130" r="3"/>
+      <circle cx="200" cy="210" r="3"/>
+      <circle cx="180" cy="318" r="3"/>
+    </g>
+
+    <!-- festive light garlands -->
+    <g fill="none" stroke="#D4AF5A" stroke-width="1.2" stroke-dasharray="2 5" opacity=".9">
+      <path d="M118 166 Q200 196 286 150"/>
+      <path d="M80 266 Q200 300 326 238"/>
+      <path d="M42 372 Q200 410 364 340"/>
+    </g>
+    <g>
+      <!-- glowing bulbs -->
+      <g fill="url(#glow)">
+        <circle cx="140" cy="176" r="10"/><circle cx="250" cy="170" r="10"/>
+        <circle cx="105" cy="276" r="10"/><circle cx="200" cy="284" r="11"/><circle cx="300" cy="258" r="10"/>
+        <circle cx="70"  cy="378" r="10"/><circle cx="150" cy="390" r="10"/><circle cx="235" cy="388" r="10"/><circle cx="330" cy="360" r="10"/>
+        <circle cx="200" cy="100" r="9"/>
+      </g>
+      <g fill="#FFF6D6">
+        <circle cx="140" cy="176" r="2.4"/><circle cx="250" cy="170" r="2.4"/>
+        <circle cx="105" cy="276" r="2.4"/><circle cx="200" cy="284" r="2.6"/><circle cx="300" cy="258" r="2.4"/>
+        <circle cx="70"  cy="378" r="2.4"/><circle cx="150" cy="390" r="2.4"/><circle cx="235" cy="388" r="2.4"/><circle cx="330" cy="360" r="2.4"/>
+        <circle cx="200" cy="100" r="2.2"/>
+      </g>
+    </g>
+
+    <!-- icon ornaments -->
+    <g stroke="#F3DC97" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <!-- globe / website -->
+      <g transform="translate(238 130)"><use href="#badge"/>
+        <circle r="9"/><path d="M-9 0 H9 M0 -9 C-5 -4 -5 4 0 9 M0 -9 C5 -4 5 4 0 9"/></g>
+      <!-- AI chip -->
+      <g transform="translate(120 232)"><use href="#badge"/>
+        <rect x="-8" y="-8" width="16" height="16" rx="2.5"/>
+        <path d="M-4 -11 V-8 M4 -11 V-8 M-4 8 V11 M4 8 V11 M-11 -4 H-8 M-11 4 H-8 M8 -4 H11 M8 4 H11"/>
+        <text x="0" y="3.2" font-family="Montserrat,sans-serif" font-size="8" font-weight="700" fill="#F3DC97" stroke="none" text-anchor="middle">AI</text></g>
+      <!-- code / software -->
+      <g transform="translate(276 240)"><use href="#badge"/>
+        <path d="M-4 -6 L-10 0 L-4 6 M4 -6 L10 0 L4 6"/></g>
+      <!-- chart / marketing -->
+      <g transform="translate(270 335)"><use href="#badge"/>
+        <path d="M-9 7 L-3 0 L2 4 L9 -5 M4 -5 H9 V0"/></g>
+    </g>
+
+    <!-- star: innovation sparkle -->
+    <circle cx="200" cy="40" r="34" fill="url(#glow)" opacity=".8"/>
+    <path d="M200 8 L206.5 33.5 L232 40 L206.5 46.5 L200 72 L193.5 46.5 L168 40 L193.5 33.5 Z" fill="url(#goldG)"/>
+    <path d="M200 26 L203 37 L214 40 L203 43 L200 54 L197 43 L186 40 L197 37 Z" fill="#FFF6D6"/>
+    
+
+    <!-- trunk: ascending growth bars + trend arrow -->
+    <g>
+      <rect x="146" y="430" width="20" height="30" rx="3" fill="url(#goldG)" opacity=".75"/>
+      <rect x="172" y="414" width="20" height="46" rx="3" fill="url(#goldG)" opacity=".85"/>
+      <rect x="198" y="398" width="20" height="62" rx="3" fill="url(#goldG)" opacity=".95"/>
+      <rect x="224" y="390" width="20" height="70" rx="3" fill="url(#goldG)"/>
+      <path d="M140 420 L178 400 L206 384 L254 362" fill="none" stroke="#FFF6D6" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M244 360 L256 361 L251 372" fill="none" stroke="#FFF6D6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- base -->
+      <path d="M110 466 H290" stroke="url(#goldG)" stroke-width="2" stroke-linecap="round"/>
+    </g>
+  </svg>
+
+  <!-- ═════ SERVICES ═════ -->
+  <div class="services">
+    <h2>Our Digital Solutions</h2>
+    <div class="grid">
+      <div class="svc"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-3 3-3 15 0 18M12 3c3 3 3 15 0 18"/></svg></div><span>Website<br>Development</span></div>
+      <div class="svc"><div class="ico"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18h2"/></svg></div><span>Social Media<br>Management</span></div>
+      <div class="svc"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.8-.9 1.4-1.9-.5-1.2.3-2.1 1.5-2.1H17a4 4 0 0 0 4-4c0-5.5-4-10-9-10z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg></div><span>Graphic Design<br>&amp; Branding</span></div>
+      <div class="svc"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></div><span>Digital Marketing<br>&amp; SEO</span></div>
+      <div class="svc"><div class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9.5 16h5M2 13v2M22 13v2"/><circle cx="12" cy="3.5" r="1"/></svg></div><span>AI Solutions<br>&amp; Chatbots</span></div>
+      <div class="svc"><div class="ico"><svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8M12 17v4M10 8.5L7.5 10.5 10 12.5M14 8.5l2.5 2-2.5 2"/></svg></div><span>Custom Software<br>Development</span></div>
+    </div>
+  </div>
+
+  <!-- ═════ CTA ═════ -->
+  <div class="cta-row">
+    <div class="cta">Let’s Make 2027 Count!
+      <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+    <div class="signoff"><em>Merry Christmas</em>&amp; a prosperous New Year</div>
+  </div>
+
+</div>
+</body>
+</html>
